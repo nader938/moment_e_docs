@@ -245,6 +245,13 @@
       </span>
     </a>
 
+    <a class="nav-item sub" onclick="show('files')" href="#">
+      <span class="nav-icon">🗂️</span>
+      <span>file inventory
+        <span class="nav-desc">Known files in Drive</span>
+      </span>
+    </a>
+
     <hr class="nav-divider">
     <div class="sidebar-label">Published Site</div>
     <a class="nav-item" onclick="show('links')" href="#">
@@ -356,6 +363,62 @@
       </div>
     </div>
 
+    <!-- File Inventory panel -->
+    <div id="panel-files" class="link-panel">
+      <div class="panel-header" style="margin:-1.5rem -1.5rem 1.5rem; padding:0.75rem 1.5rem;">
+        <div>
+          <div class="panel-title">🗂️ File Inventory</div>
+          <div class="panel-desc">Known files in the moment_e_docs Drive folder — update when files are added or removed</div>
+        </div>
+      </div>
+
+      <div class="section-label">Team & Planning</div>
+      <div class="link-card">
+        <span class="lc-icon">📊</span>
+        <div class="lc-body">
+          <div class="lc-title">Who_is_working_on_what.docx</div>
+          <div class="lc-desc">Team task tracker — Lora, Ella, Delphi, Derin, Olivia; site assignments and open questions</div>
+        </div>
+        <span class="lc-badge badge-blue">Root</span>
+      </div>
+
+      <div class="section-label">Clinical & Research</div>
+      <div class="link-card">
+        <span class="lc-icon">🔒</span>
+        <div class="lc-body">
+          <div class="lc-title">AI_privacy_policy_and_procedures_for_moment_e.html</div>
+          <div class="lc-desc">Subject PHI de-identification policy — on-device scrubbing, HIPAA Safe Harbor, 8 protective layers</div>
+        </div>
+        <span class="lc-badge badge-blue">Root</span>
+      </div>
+      <a class="link-card" href="https://docs.google.com/document/d/12d2za6RaIZr0KnRm4j8VDB6WiVbDSeW8WcEq2kghlFc" target="_blank">
+        <span class="lc-icon">📝</span>
+        <div class="lc-body">
+          <div class="lc-title">Avoidance.gdoc</div>
+          <div class="lc-desc">Google Doc — avoidance content (open to edit)</div>
+        </div>
+        <span class="lc-badge badge-blue">Root · Google Doc</span>
+      </a>
+
+      <div class="section-label">App Store</div>
+      <div class="link-card">
+        <span class="lc-icon">📱</span>
+        <div class="lc-body">
+          <div class="lc-title">App_Store_description_13.89.txt</div>
+          <div class="lc-desc">App Store listing copy for v13.89 — subtitle, promo text, full description, disclaimers</div>
+        </div>
+        <span class="lc-badge badge-orange">v13.89</span>
+      </div>
+      <div class="link-card">
+        <span class="lc-icon">🍎</span>
+        <div class="lc-body">
+          <div class="lc-title">Apple_Resolution_Center_reply_13.89_1430.txt</div>
+          <div class="lc-desc">Response to Apple review — icon redesign (4.3a) and Polar H10 medical hardware (1.4.1)</div>
+        </div>
+        <span class="lc-badge badge-orange">v13.89 build 1430</span>
+      </div>
+    </div>
+
     <!-- Links panel -->
     <div id="panel-links" class="link-panel">
       <div class="panel-header" style="margin:-1.5rem -1.5rem 1.5rem; padding:0.75rem 1.5rem;">
@@ -416,7 +479,7 @@
 </div><!-- .layout -->
 
 <script>
-  const panels = ['root','drafts','videos','raw','edited','assets','review','links','docs'];
+  const panels = ['root','drafts','videos','raw','edited','assets','review','files','links','docs'];
 
   function show(id) {
     panels.forEach(p => {
