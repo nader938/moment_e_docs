@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>moment·e — Google Drive Map</title>
+<style>
+  :root {
+    --blue: #1a5276;
+    --light-blue: #2e86c1;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d5d8dc;
+    --text: #1c2833;
+    --muted: #717d7e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem 1.5rem 4rem;
+  }
+  header {
+    max-width: 800px;
+    margin: 0 auto 2.5rem;
+  }
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 0.4rem;
+  }
+  header p {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .section {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover {
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    border-color: var(--light-blue);
+  }
+  .icon { font-size: 1.5rem; min-width: 2rem; text-align: center; }
+  .card-body { flex: 1; }
+  .card-title { font-weight: 600; font-size: 0.95rem; }
+  .card-desc { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+  .arrow { color: var(--muted); font-size: 1rem; }
+  .sub-cards { margin-left: 2.5rem; }
+  .sub-cards .card {
+    background: #f8f9fa;
+    font-size: 0.9rem;
+  }
+  .badge {
+    font-size: 0.7rem;
+    background: #d6eaf8;
+    color: var(--blue);
+    border-radius: 20px;
+    padding: 0.15rem 0.6rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .github-section .card { border-left: 3px solid #2d8a4e; }
+  .docs-section .card  { border-left: 3px solid var(--light-blue); }
+  .drive-section .card { border-left: 3px solid #e67e22; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; max-width: 800px; margin-left: auto; margin-right: auto; }
+  footer { text-align: center; font-size: 0.75rem; color: var(--muted); max-width: 800px; margin: 2rem auto 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>moment·e — Project File Map</h1>
+  <p>Quick access to all project locations · CUTA Lab · SDSU</p>
+</header>
+
+<!-- Live Site & Repo -->
+<div class="section github-section">
+  <div class="section-title">🌐 Live Site &amp; Repository</div>
+
+  <a class="card" href="https://nader938.github.io/moment_e_docs/" target="_blank">
+    <span class="icon">🌐</span>
+    <div class="card-body">
+      <div class="card-title">Live Documentation Site</div>
+      <div class="card-desc">nader938.github.io/moment_e_docs</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://github.com/nader938/moment_e_docs" target="_blank">
+    <span class="icon">💻</span>
+    <div class="card-body">
+      <div class="card-title">GitHub Repository</div>
+      <div class="card-desc">Source code, docs, and deploy history</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://github.com/nader938/moment_e_docs/actions" target="_blank">
+    <span class="icon">⚙️</span>
+    <div class="card-body">
+      <div class="card-title">GitHub Actions (CI / Deploy)</div>
+      <div class="card-desc">Build status and deployment logs</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+</div>
+
+<!-- Key Docs on the site -->
+<div class="section docs-section">
+  <div class="section-title">📄 Key Pages on the Site</div>
+
+  <a class="card" href="https://nader938.github.io/moment_e_docs/" target="_blank">
+    <span class="icon">🏠</span>
+    <div class="card-body">
+      <div class="card-title">Homepage</div>
+      <div class="card-desc">Hero, feature cards, QR code, quick links</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://nader938.github.io/moment_e_docs/install" target="_blank">
+    <span class="icon">📲</span>
+    <div class="card-body">
+      <div class="card-title">Install</div>
+      <div class="card-desc">iOS and Android installation steps</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://nader938.github.io/moment_e_docs/ceqi" target="_blank">
+    <span class="icon">📋</span>
+    <div class="card-body">
+      <div class="card-title">CEQI / Sequy</div>
+      <div class="card-desc">Completing the exposure quality inventory</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://nader938.github.io/moment_e_docs/videos" target="_blank">
+    <span class="icon">🎬</span>
+    <div class="card-body">
+      <div class="card-title">Video Guides</div>
+      <div class="card-desc">Walkthroughs and annotated tutorials</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+</div>
+
+<!-- Google Drive -->
+<div class="section drive-section">
+  <div class="section-title">📁 Google Drive — moment_e_docs (namir@sdsu.edu)</div>
+
+  <a class="card" href="https://drive.google.com/drive/folders/1_lAwsv4bis71omvi7URWbyxLNm_wPub6" target="_blank">
+    <span class="icon">📁</span>
+    <div class="card-body">
+      <div class="card-title">moment_e_docs (root)</div>
+      <div class="card-desc">Main project folder on the lab Google Drive</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <div class="sub-cards">
+
+    <a class="card" href="https://drive.google.com/drive/folders/1cqQAXlkOYmtAqgk3XpaSWOdaKHRjLL9k" target="_blank">
+      <span class="icon">📝</span>
+      <div class="card-body">
+        <div class="card-title">drafts/</div>
+        <div class="card-desc">Work-in-progress doc files before publishing</div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1GCh74d871WfytRIpoNmCKHbALNe1h72F" target="_blank">
+      <span class="icon">🎬</span>
+      <div class="card-body">
+        <div class="card-title">videos/</div>
+        <div class="card-desc">All video recordings</div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <div class="sub-cards">
+      <a class="card" href="https://drive.google.com/drive/folders/1H2wN2kS0nI1wkkVdnDhbpJH9Rov-rE1O" target="_blank">
+        <span class="icon">🔴</span>
+        <div class="card-body">
+          <div class="card-title">videos/raw/</div>
+          <div class="card-desc">Raw, unedited screen and voiceover recordings</div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://drive.google.com/drive/folders/1D4dAGAit8OMGOqMYuuWa9KllfXc4aMR3" target="_blank">
+        <span class="icon">✂️</span>
+        <div class="card-body">
+          <div class="card-title">videos/edited/</div>
+          <div class="card-desc">Edited videos pending lab review before publish</div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+
+    <a class="card" href="https://drive.google.com/drive/folders/14KZnA-fCBsOCbft7UTnRlmoKBk-nZ6ne" target="_blank">
+      <span class="icon">🖼️</span>
+      <div class="card-body">
+        <div class="card-title">assets/</div>
+        <div class="card-desc">Screenshots, QR codes, images</div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1bmiyJjHsaTVscASyaL-QoFRZLZIAaZE9" target="_blank">
+      <span class="icon">✅</span>
+      <div class="card-body">
+        <div class="card-title">review/</div>
+        <div class="card-desc">Feedback notes and approval checklists</div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
+</div>
+
+<hr>
+
+<!-- Key Docs in Repo -->
+<div class="section">
+  <div class="section-title">📌 Key Files in the Repo</div>
+
+  <a class="card" href="https://github.com/nader938/moment_e_docs/blob/main/CLAUDE.md" target="_blank">
+    <span class="icon">🧠</span>
+    <div class="card-body">
+      <div class="card-title">CLAUDE.md</div>
+      <div class="card-desc">Project memory — auto-read by Claude Code on every session</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://github.com/nader938/moment_e_docs/blob/main/START_NEW_MACHINE.md" target="_blank">
+    <span class="icon">💻</span>
+    <div class="card-body">
+      <div class="card-title">START_NEW_MACHINE.md</div>
+      <div class="card-desc">Step-by-step setup guide for a new computer</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://github.com/nader938/moment_e_docs/blob/main/docs/ceqi-v3-script.md" target="_blank">
+    <span class="icon">📋</span>
+    <div class="card-body">
+      <div class="card-title">Sequy 3 Voiceover Script</div>
+      <div class="card-desc">CEQI v3 rationale and item-by-item walkthrough</div>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="card" href="https://nader938.github.io/moment_e_docs/ceqi-v3-script.pdf" target="_blank">
+    <span class="icon">📄</span>
+    <div class="card-body">
+      <div class="card-title">Sequy 3 Script — PDF</div>
+      <div class="card-desc">Printable / readable version of the voiceover script</div>
+    </div>
+    <span class="badge">PDF</span>
+    <span class="arrow">↗</span>
+  </a>
+
+</div>
+
+<footer>
+  moment·e · CUTA Lab · SDSU · namir@sdsu.edu<br>
+  Generated by Claude Code · Last updated December 2026
+</footer>
+
+</body>
+</html>
