@@ -134,7 +134,7 @@ def scan(path: Path, depth: int = 0, max_depth: int = 6) -> dict:
 
 # ── auto-detect Drive folder ──────────────────────────────────────────────────
 
-TARGET_FOLDER = 'moment_e_docs'
+TARGET_FOLDER = 'moment_e docs'
 
 def find_drive_root(hint: str | None = None) -> Path:
     if hint:
