@@ -150,9 +150,11 @@ def find_drive_root(hint: str | None = None) -> Path:
         for gdrive_dir in sorted(cs.iterdir()):
             if not gdrive_dir.name.lower().startswith('googledrive'):
                 continue
+            print(f'[debug] checking: {gdrive_dir.name}')
             for dirpath, dirnames, _ in os.walk(gdrive_dir):
                 dirnames[:] = [d for d in dirnames if not d.startswith('.')]
                 depth = dirpath[len(str(gdrive_dir)):].count(os.sep)
+                print(f'[debug] depth={depth} path={dirpath!r} dirs={dirnames[:5]}')
                 if depth > 3:
                     dirnames.clear()
                     continue
