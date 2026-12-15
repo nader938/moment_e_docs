@@ -384,7 +384,7 @@ def main():
     print(f'Written: {out}  ({out.stat().st_size // 1024} KB)')
 
     if args.open:
-        webbrowser.open(out.as_uri())
+        webbrowser.open(out.resolve().as_uri())
         print('Opened in browser.')
 
 
