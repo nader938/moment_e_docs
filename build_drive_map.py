@@ -150,19 +150,18 @@ def find_drive_root(hint: str | None = None) -> Path:
         for gdrive_dir in sorted(cs.iterdir()):
             if not gdrive_dir.name.lower().startswith('googledrive'):
                 continue
-            print(f'[debug] checking: {gdrive_dir.name}')
-            for dirpath, dirnames, _ in os.walk(gdrive_dir):
-                dirnames[:] = [d for d in dirnames if not d.startswith('.')]
-                depth = dirpath[len(str(gdrive_dir)):].count(os.sep)
-                print(f'[debug] depth={depth} path={dirpath!r} dirs={dirnames[:5]}')
-                if depth > 3:
-                    dirnames.clear()
-                    continue
-                for d in dirnames:
-                    if d == TARGET_FOLDER:
-                        found = Path(dirpath) / d
-                        print(f'Found "{TARGET_FOLDER}" at: {found}')
-                        return found
+            # Probe known Google Drive layout directly (os.walk fails on virtual Shared drives mounts)
+            candidates = [
+                gdrive_dir / 'My Drive' / TARGET_FOLDER,
+                *(gdrive_dir / 'Shared drives').glob(f'*/{TARGET_FOLDER}')
+                if (gdrive_dir / 'Shared drives').exists() else [],
+                *(gdrive_dir / 'My Drive').glob(f'*/{TARGET_FOLDER}')
+                if (gdrive_dir / 'My Drive').exists() else [],
+            ]
+            for c in candidates:
+                if c.exists() and c.is_dir():
+                    print(f'Found "{TARGET_FOLDER}" at: {c}')
+                    return c
 
     sys.exit(
         f'Could not find "{TARGET_FOLDER}" folder automatically.\n'
