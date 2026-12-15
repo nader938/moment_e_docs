@@ -15,8 +15,8 @@ const config = {
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
 
-  onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  onBrokenLinks: 'throw',
+  onBrokenMarkdownLinks: 'throw',
 
   i18n: { defaultLocale: 'en', locales: ['en'] },
 
@@ -77,8 +77,8 @@ const config = {
           {
             title: 'Platform',
             items: [
-              { label: 'iOS Guide', to: '/install#ios-installation' },
-              { label: 'Android Guide', to: '/install#android-installation' },
+              { label: 'iOS Guide', to: '/install' },
+              { label: 'Android Guide', to: '/install' },
               { label: 'Requirements', to: '/install#requirements' },
               { label: 'Version History', to: '/about#version-history' },
             ],
