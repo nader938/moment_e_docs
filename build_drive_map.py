@@ -148,7 +148,7 @@ def find_drive_root(hint: str | None = None) -> Path:
     cs = Path.home() / 'Library' / 'CloudStorage'
     if cs.exists():
         for gdrive_dir in sorted(cs.iterdir()):
-            if not gdrive_dir.name.lower().startswith('googledrivefs'):
+            if not gdrive_dir.name.lower().startswith('googledrive'):
                 continue
             for dirpath, dirnames, _ in os.walk(gdrive_dir):
                 dirnames[:] = [d for d in dirnames if not d.startswith('.')]
