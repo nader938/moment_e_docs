@@ -151,13 +151,13 @@ def find_drive_root(hint: str | None = None) -> Path:
             if not gdrive_dir.name.lower().startswith('googledrive'):
                 continue
             # Probe known Google Drive layout directly (os.walk fails on virtual Shared drives mounts)
-            candidates = [
-                gdrive_dir / 'My Drive' / TARGET_FOLDER,
-                *(gdrive_dir / 'Shared drives').glob(f'*/{TARGET_FOLDER}')
-                if (gdrive_dir / 'Shared drives').exists() else [],
-                *(gdrive_dir / 'My Drive').glob(f'*/{TARGET_FOLDER}')
-                if (gdrive_dir / 'My Drive').exists() else [],
-            ]
+            shared = gdrive_dir / 'Shared drives'
+            my_drive = gdrive_dir / 'My Drive'
+            candidates = (
+                [my_drive / TARGET_FOLDER] +
+                (list(shared.glob(f'*/{TARGET_FOLDER}')) if shared.exists() else []) +
+                (list(my_drive.glob(f'*/{TARGET_FOLDER}')) if my_drive.exists() else [])
+            )
             for c in candidates:
                 if c.exists() and c.is_dir():
                     print(f'Found "{TARGET_FOLDER}" at: {c}')
