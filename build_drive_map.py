@@ -143,36 +143,27 @@ def find_drive_root(hint: str | None = None) -> Path:
             return p
         sys.exit(f'Path not found: {hint}')
 
-    # Search inside CloudStorage for the moment_e_docs folder
+    # Search CloudStorage up to 3 levels deep for TARGET_FOLDER
     cs = Path.home() / 'Library' / 'CloudStorage'
     if cs.exists():
         for gdrive_dir in sorted(cs.iterdir()):
             if not gdrive_dir.name.lower().startswith('googledrivefs'):
                 continue
-            # Walk one level of sub-mounts (My Drive, Shared drives/*)
-            for mount in gdrive_dir.iterdir():
-                if not mount.is_dir() or mount.name.startswith('.'):
+            for dirpath, dirnames, _ in os.walk(gdrive_dir):
+                dirnames[:] = [d for d in dirnames if not d.startswith('.')]
+                depth = dirpath[len(str(gdrive_dir)):].count(os.sep)
+                if depth > 3:
+                    dirnames.clear()
                     continue
-                # Direct child named moment_e_docs
-                candidate = mount / TARGET_FOLDER
-                if candidate.exists():
-                    print(f'Found {TARGET_FOLDER} at: {candidate}')
-                    return candidate
-                # One level deeper (e.g. Shared drives/moment_e_docs)
-                for sub in mount.iterdir():
-                    if sub.is_dir() and sub.name == TARGET_FOLDER:
-                        print(f'Found {TARGET_FOLDER} at: {sub}')
-                        return sub
-
-    for candidate in GDRIVE_ROOTS[1:]:
-        target = candidate / TARGET_FOLDER
-        if target.exists():
-            print(f'Found {TARGET_FOLDER} at: {target}')
-            return target
+                for d in dirnames:
+                    if d == TARGET_FOLDER:
+                        found = Path(dirpath) / d
+                        print(f'Found "{TARGET_FOLDER}" at: {found}')
+                        return found
 
     sys.exit(
-        f'Could not find {TARGET_FOLDER!r} folder automatically.\n'
-        'Run with --path /path/to/moment_e_docs'
+        f'Could not find "{TARGET_FOLDER}" folder automatically.\n'
+        'Run with --path /path/to/folder'
     )
 
 
