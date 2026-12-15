@@ -64,15 +64,16 @@ GDRIVE_ROOTS = [
 
 def get_drive_id(path: str) -> str | None:
     """Read the Drive file ID from macOS xattr metadata."""
-    try:
-        r = subprocess.run(
-            ['xattr', '-p', 'com.google.drivefs.id', path],
-            capture_output=True, text=True, timeout=2
-        )
-        if r.returncode == 0 and r.stdout.strip():
-            return r.stdout.strip()
-    except Exception:
-        pass
+    for attr in ('com.google.drivefs.item-id', 'com.google.drivefs.id'):
+        try:
+            r = subprocess.run(
+                ['xattr', '-p', attr, path],
+                capture_output=True, text=True, timeout=2
+            )
+            if r.returncode == 0 and r.stdout.strip():
+                return r.stdout.strip()
+        except Exception:
+            pass
     return None
 
 
