@@ -134,6 +134,8 @@ def scan(path: Path, depth: int = 0, max_depth: int = 6) -> dict:
 
 # ── auto-detect Drive folder ──────────────────────────────────────────────────
 
+TARGET_FOLDER = 'moment_e_docs'
+
 def find_drive_root(hint: str | None = None) -> Path:
     if hint:
         p = Path(hint).expanduser()
@@ -141,26 +143,36 @@ def find_drive_root(hint: str | None = None) -> Path:
             return p
         sys.exit(f'Path not found: {hint}')
 
-    # Look inside CloudStorage for a GoogleDriveFS-* directory
+    # Search inside CloudStorage for the moment_e_docs folder
     cs = Path.home() / 'Library' / 'CloudStorage'
     if cs.exists():
-        for child in sorted(cs.iterdir()):
-            if child.name.lower().startswith('googledrivefs') and child.is_dir():
-                # Inside there's usually "My Drive" or the shared drive name
-                for sub in sorted(child.iterdir()):
-                    if sub.is_dir() and not sub.name.startswith('.'):
-                        print(f'Found Drive at: {sub}')
+        for gdrive_dir in sorted(cs.iterdir()):
+            if not gdrive_dir.name.lower().startswith('googledrivefs'):
+                continue
+            # Walk one level of sub-mounts (My Drive, Shared drives/*)
+            for mount in gdrive_dir.iterdir():
+                if not mount.is_dir() or mount.name.startswith('.'):
+                    continue
+                # Direct child named moment_e_docs
+                candidate = mount / TARGET_FOLDER
+                if candidate.exists():
+                    print(f'Found {TARGET_FOLDER} at: {candidate}')
+                    return candidate
+                # One level deeper (e.g. Shared drives/moment_e_docs)
+                for sub in mount.iterdir():
+                    if sub.is_dir() and sub.name == TARGET_FOLDER:
+                        print(f'Found {TARGET_FOLDER} at: {sub}')
                         return sub
-                return child
 
     for candidate in GDRIVE_ROOTS[1:]:
-        if candidate.exists():
-            print(f'Found Drive at: {candidate}')
-            return candidate
+        target = candidate / TARGET_FOLDER
+        if target.exists():
+            print(f'Found {TARGET_FOLDER} at: {target}')
+            return target
 
     sys.exit(
-        'Could not find Google Drive folder automatically.\n'
-        'Run with --path /path/to/your/drive/folder'
+        f'Could not find {TARGET_FOLDER!r} folder automatically.\n'
+        'Run with --path /path/to/moment_e_docs'
     )
 
 
