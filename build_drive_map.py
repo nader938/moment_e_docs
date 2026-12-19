@@ -62,14 +62,42 @@ GDRIVE_ROOTS = [
 
 # ── Drive ID helpers ──────────────────────────────────────────────────────────
 
+import ctypes, ctypes.util as _ctu, errno as _errno
+
+_libc = None
+def _get_libc():
+    global _libc
+    if _libc is None:
+        _libc = ctypes.CDLL(_ctu.find_library('c'), use_errno=True)
+    return _libc
+
+def _macos_getxattr(path: str, name: str) -> str | None:
+    """Call macOS getxattr syscall directly — handles FUSE/Drive attributes."""
+    try:
+        lib = _get_libc()
+        pb, nb = path.encode(), name.encode()
+        size = lib.getxattr(pb, nb, None, 0, 0, 0)
+        if size <= 0:
+            return None
+        buf = ctypes.create_string_buffer(size)
+        ret = lib.getxattr(pb, nb, buf, size, 0, 0)
+        if ret <= 0:
+            return None
+        return buf.raw.rstrip(b'\x00').decode('utf-8', errors='replace').strip()
+    except Exception:
+        return None
+
 def get_drive_id(path: str) -> str | None:
     """Read the Drive file ID from macOS xattr metadata."""
     for attr in ('com.google.drivefs.item-id', 'com.google.drivefs.id'):
+        val = _macos_getxattr(path, attr)
+        if val:
+            return val
+    # fallback: shell xattr
+    for attr in ('com.google.drivefs.item-id', 'com.google.drivefs.id'):
         try:
-            r = subprocess.run(
-                ['xattr', '-p', attr, path],
-                capture_output=True, text=True, timeout=2
-            )
+            r = subprocess.run(['xattr', '-p', attr, path],
+                               capture_output=True, text=True, timeout=2)
             if r.returncode == 0 and r.stdout.strip():
                 return r.stdout.strip()
         except Exception:
