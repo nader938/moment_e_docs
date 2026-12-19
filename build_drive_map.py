@@ -17,6 +17,7 @@ Requires: Python 3.9+, macOS (uses xattr for Drive IDs)
 import os
 import sys
 import json
+import sqlite3
 import subprocess
 import argparse
 import webbrowser
@@ -62,47 +63,40 @@ GDRIVE_ROOTS = [
 
 # ── Drive ID helpers ──────────────────────────────────────────────────────────
 
-import ctypes, ctypes.util as _ctu, errno as _errno
+# ── Drive ID lookup via Google DriveFS SQLite database ────────────────────────
 
-_libc = None
-def _get_libc():
-    global _libc
-    if _libc is None:
-        _libc = ctypes.CDLL(_ctu.find_library('c'), use_errno=True)
-    return _libc
+_id_lookup: dict[str, str] = {}  # filename → drive_id (populated once)
 
-def _macos_getxattr(path: str, name: str) -> str | None:
-    """Call macOS getxattr syscall directly — handles FUSE/Drive attributes."""
-    try:
-        lib = _get_libc()
-        pb, nb = path.encode(), name.encode()
-        size = lib.getxattr(pb, nb, None, 0, 0, 0)
-        if size <= 0:
-            return None
-        buf = ctypes.create_string_buffer(size)
-        ret = lib.getxattr(pb, nb, buf, size, 0, 0)
-        if ret <= 0:
-            return None
-        return buf.raw.rstrip(b'\x00').decode('utf-8', errors='replace').strip()
-    except Exception:
-        return None
+def _load_drive_db() -> None:
+    """Load filename→id mapping from Google Drive Desktop's local SQLite database."""
+    driveFS = Path.home() / 'Library' / 'Application Support' / 'Google' / 'DriveFS'
+    if not driveFS.exists():
+        return
+    for acct in driveFS.iterdir():
+        if not acct.is_dir() or not acct.name.isdigit():
+            continue
+        for db_name in ('metadata_sqlite_db', 'mirror_metadata_sqlite.db'):
+            db_path = acct / db_name
+            if not db_path.exists():
+                continue
+            try:
+                con = sqlite3.connect(f'file:{db_path}?mode=ro', uri=True, timeout=3)
+                rows = con.execute(
+                    'SELECT id, local_title FROM items '
+                    'WHERE is_tombstone=0 AND trashed=0 AND local_title IS NOT NULL'
+                ).fetchall()
+                con.close()
+                for fid, title in rows:
+                    if title and fid and title not in _id_lookup:
+                        _id_lookup[title] = fid
+            except Exception:
+                pass
 
 def get_drive_id(path: str) -> str | None:
-    """Read the Drive file ID from macOS xattr metadata."""
-    for attr in ('com.google.drivefs.item-id', 'com.google.drivefs.id'):
-        val = _macos_getxattr(path, attr)
-        if val:
-            return val
-    # fallback: shell xattr
-    for attr in ('com.google.drivefs.item-id', 'com.google.drivefs.id'):
-        try:
-            r = subprocess.run(['xattr', '-p', attr, path],
-                               capture_output=True, text=True, timeout=2)
-            if r.returncode == 0 and r.stdout.strip():
-                return r.stdout.strip()
-        except Exception:
-            pass
-    return None
+    """Return the Drive file ID for a local path using the DriveFS metadata DB."""
+    if not _id_lookup:
+        _load_drive_db()
+    return _id_lookup.get(Path(path).name)
 
 
 def drive_url(file_id: str, is_dir: bool) -> str:
