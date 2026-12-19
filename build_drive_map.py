@@ -399,6 +399,21 @@ def main():
     root_url = drive_url(root_id, True) if root_id else '#'
 
     print(f'Found {file_count} files in {dir_count} folders')
+
+    # Quick ID check — sample first 5 files
+    print('\n--- Drive ID check (first 5 files) ---')
+    sample_count = [0]
+    def _sample(node):
+        if sample_count[0] >= 5: return
+        for f in node['children_files']:
+            if sample_count[0] >= 5: break
+            print(f'  {f["name"]!r:40s}  id={f["drive_id"] or "NONE"}')
+            sample_count[0] += 1
+        for d in node['children_dirs']:
+            _sample(d)
+    _sample(tree)
+    print('--- end check ---\n')
+
     print('Generating HTML…')
 
     body = node_to_html(tree, level=0)
