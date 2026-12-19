@@ -166,24 +166,24 @@ def find_drive_root(hint: str | None = None) -> Path:
             return p
         sys.exit(f'Path not found: {hint}')
 
-    # Search CloudStorage up to 3 levels deep for TARGET_FOLDER
     cs = Path.home() / 'Library' / 'CloudStorage'
     if cs.exists():
         for gdrive_dir in sorted(cs.iterdir()):
             if not gdrive_dir.name.lower().startswith('googledrive'):
                 continue
-            # Probe known Google Drive layout directly (os.walk fails on virtual Shared drives mounts)
+            # Check My Drive directly, then each Shared Drive sub-folder
+            search_roots = [gdrive_dir / 'My Drive']
             shared = gdrive_dir / 'Shared drives'
-            my_drive = gdrive_dir / 'My Drive'
-            candidates = (
-                [my_drive / TARGET_FOLDER] +
-                (list(shared.glob(f'*/{TARGET_FOLDER}')) if shared.exists() else []) +
-                (list(my_drive.glob(f'*/{TARGET_FOLDER}')) if my_drive.exists() else [])
-            )
-            for c in candidates:
-                if c.exists() and c.is_dir():
-                    print(f'Found "{TARGET_FOLDER}" at: {c}')
-                    return c
+            if shared.exists():
+                try:
+                    search_roots += [p for p in shared.iterdir() if p.is_dir()]
+                except Exception:
+                    pass
+            for root in search_roots:
+                candidate = root / TARGET_FOLDER
+                if candidate.exists() and candidate.is_dir():
+                    print(f'Found "{TARGET_FOLDER}" at: {candidate}')
+                    return candidate
 
     sys.exit(
         f'Could not find "{TARGET_FOLDER}" folder automatically.\n'
@@ -393,21 +393,6 @@ def main():
     root_url = drive_url(root_id, True) if root_id else '#'
 
     print(f'Found {file_count} files in {dir_count} folders')
-
-    # Quick ID check — sample first 5 files
-    print('\n--- Drive ID check (first 5 files) ---')
-    sample_count = [0]
-    def _sample(node):
-        if sample_count[0] >= 5: return
-        for f in node['children_files']:
-            if sample_count[0] >= 5: break
-            print(f'  {f["name"]!r:40s}  id={f["drive_id"] or "NONE"}')
-            sample_count[0] += 1
-        for d in node['children_dirs']:
-            _sample(d)
-    _sample(tree)
-    print('--- end check ---\n')
-
     print('Generating HTML…')
 
     body = node_to_html(tree, level=0)
