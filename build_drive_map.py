@@ -17,6 +17,7 @@ Requires: Python 3.9+, macOS (uses xattr for Drive IDs)
 import os
 import sys
 import json
+import shutil
 import sqlite3
 import subprocess
 import argparse
@@ -380,6 +381,7 @@ def main():
     p.add_argument('--path', help='Path to the Google Drive synced folder')
     p.add_argument('--out', default='~/Desktop/drive-map.html', help='Output HTML file (default: ~/Desktop/drive-map.html)')
     p.add_argument('--open', action='store_true', help='Open in browser when done')
+    p.add_argument('--no-upload', action='store_true', help='Skip copying the map to the Drive sync folder')
     p.add_argument('--max-depth', type=int, default=6, help='Max folder depth to scan (default: 6)')
     args = p.parse_args()
 
@@ -409,6 +411,16 @@ def main():
     out = Path(args.out).expanduser()
     out.write_text(html, encoding='utf-8')
     print(f'Written: {out}  ({out.stat().st_size // 1024} KB)')
+
+    if not args.no_upload:
+        drive_dest = root_path / 'drive-map.html'
+        try:
+            if out.resolve() != drive_dest.resolve():
+                shutil.copy2(out, drive_dest)
+                print(f'Copied to Drive: {drive_dest}')
+                print('Drive Desktop will sync it automatically.')
+        except Exception as e:
+            print(f'Note: could not copy to Drive sync folder: {e}')
 
     if args.open:
         webbrowser.open(out.resolve().as_uri())
