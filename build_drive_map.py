@@ -378,7 +378,7 @@ def count_nodes(node: dict) -> tuple[int, int]:
 def main():
     p = argparse.ArgumentParser(description='Build a Drive Map HTML from a synced folder.')
     p.add_argument('--path', help='Path to the Google Drive synced folder')
-    p.add_argument('--out', default='drive-map.html', help='Output HTML file (default: drive-map.html)')
+    p.add_argument('--out', default='~/Desktop/drive-map.html', help='Output HTML file (default: ~/Desktop/drive-map.html)')
     p.add_argument('--open', action='store_true', help='Open in browser when done')
     p.add_argument('--max-depth', type=int, default=6, help='Max folder depth to scan (default: 6)')
     args = p.parse_args()
